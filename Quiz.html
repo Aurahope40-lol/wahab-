@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Quiz Hub</title>
+<link rel="stylesheet" href="Quiz.css">
+
+</head>
+<body>
+
+<nav>
+  <div class="logo"> Quiz Hub</div>
+  <ul>
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><button class="dark-mode-toggle" onclick="toggleDarkMode()">Dark Mode</button></li>
+  </ul>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="Quiz Icon" class="hero-figure">
+    <div class="hero-text">
+      <h1>Boost Your Knowledge!</h1>
+      <p>Prepare for O-Level Exams with fun quizzes in multiple subjects.</p>
+      <button onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">Explore Quizzes</button>
+    </div>
+  </div>
+</section>
+
+<section class="categories" id="categories">
+  <div class="card biology" onclick="startQuiz('biology')"><h2>🧬 Biology</h2><p>Test your understanding of plants, animals, and the human body.</p></div>
+  <div class="card physics" onclick="startQuiz('physics')"><h2>⚛️ Physics</h2><p>Challenge yourself with mechanics, electricity, and energy topics.</p></div>
+  <div class="card math" onclick="startQuiz('math')"><h2>📐 Math</h2><p>Solve algebra, geometry, and problem-solving questions with ease.</p></div>
+  <div class="card english" onclick="startQuiz('english')"><h2>📚 English</h2><p>Improve grammar, comprehension, and vocabulary skills.</p></div>
+  <div class="card history" onclick="startQuiz('history')"><h2>🏛️ History</h2><p>Test knowledge of world events and historical figures.</p></div>
+</section>
+
+<div class="modal" id="quiz-modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeQuiz()">&times;</span>
+    <div id="quiz-container">
+      <div class="progress" id="quiz-progress"></div>
+      <div class="question" id="question-text"></div>
+      <div class="options" id="options-container"></div>
+      <button id="next-btn" style="display:none;margin-top:20px;padding:10px 20px;">Next</button>
+      <div class="score" id="score"></div>
+    </div>
+  </div>
+</div>
+
+<footer id="contact">&copy; 2026  Quiz Hub | All rights reserved</footer>
+
+<script src="Quiz.js"></script>
+</body>
+</html>
